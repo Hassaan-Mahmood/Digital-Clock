@@ -1,0 +1,99 @@
+    *{
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+
+    html, body{
+        height: 100%;
+    }
+
+    body{
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        padding: 20px;
+    }
+
+    .clock-container{
+        width: 100%;
+        max-width: 450px;
+        padding: 35px;
+        text-align: center;
+        background: rgba(255,255,255,0.08);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    }
+
+    .clock-container h1{
+        color: white;
+        margin-bottom: 25px;
+        font-size: clamp(1.3rem, 5vw, 2rem);
+        letter-spacing: 2px;
+    }
+
+    .clock{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* Time */
+    .time{
+        font-size: clamp(2rem, 11vw, 4rem);
+        font-weight: bold;
+        color: #ffd60a;
+        letter-spacing: 4px;
+        white-space: nowrap;
+    }
+
+    /* AM / PM */
+    #ampm{
+        margin-top: 12px;
+        font-size: clamp(1.2rem, 5vw, 2rem);
+        font-weight: bold;
+        color: #00e5ff;
+        letter-spacing: 4px;
+    }
+
+    /* Date */
+    #date{
+        margin-top: 25px;
+        color: #ffffff;
+        font-size: clamp(0.9rem, 3.5vw, 1.2rem);
+    }
+
+    /* Small phones */
+    @media (max-width: 380px){
+        .clock-container{
+            padding: 22px 16px;
+            border-radius: 14px;
+        }
+        .clock-container h1{
+            margin-bottom: 16px;
+        }
+        .time span{
+            letter-spacing: 2px;
+        }
+    }
+
+    /* Landscape phones - keep clock from feeling cramped vertically */
+    @media (max-height: 420px) and (orientation: landscape){
+        body{
+            align-items: flex-start;
+            padding: 12px;
+        }
+        .clock-container{
+            padding: 18px 24px;
+        }
+        .clock-container h1{
+            margin-bottom: 10px;
+        }
+        #date{
+            margin-top: 10px;
+        }
+    }
